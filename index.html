@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Absensi Matakuliah Matematika Sistem Informasi 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Daftar Hadir Matakuliah Matematika Sistem Informasi 1</h2>
+
+  <form id="absensiForm">
+    <label>Nama Mahasiswa:<br>
+      <input type="text" id="nama" required>
+    </label><br><br>
+
+    <label>NPM Mahasiswa:<br>
+      <input type="text" id="npm" required>
+    </label><br><br>
+
+    <label>Absensi dimulai pukul 13:30 - 14:00:</label>
+    <div class="waktu-container">
+      <input type="number" id="jamMasuk" class="input-waktu" readonly>
+      <span>:</span>
+      <input type="number" id="menitMasuk" class="input-waktu" readonly>
+    </div>
+
+      <!-- Jam real-time + tombol pakai jam sekarang -->
+  <div id="jamSekarang"></div>
+  <button type="button" onclick="pakaiJamSekarang()">Gunakan Jam Sekarang</button>
+
+    <label>Lokasi Ruang Kelas:<br>
+      <input type="text" id="lokasi" placeholder="Contoh: R.404" required>
+    </label><br>
+
+    <button type="button" onclick="cekAbsensi()">Absen</button>
+  </form>
+
+  <div class="result" id="hasil"></div>
+
+  <h3>Riwayat Absensi</h3>
+  <label for="filterStatus">Filter Status:</label>
+  <select id="filterStatus" onchange="filterRiwayat()">
+    <option value="all">Semua</option>
+    <option value="Hadir">Hadir</option>
+    <option value="Alfa">Alfa</option>
+  </select>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nama</th><th>NPM</th><th>Tanggal</th><th>Waktu</th><th>Ruangan</th><th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="riwayat"></tbody>
+  </table>
+
+  <script src="script.js"></script>
+</body>
+</html>
